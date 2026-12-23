@@ -1,0 +1,135 @@
+/*
+  rio-base.css - ESQUELETO do tema Rio da Nuvemshop, so para o site em codigo.
+  Imita a estrutura que o tema Rio ja entrega pronto na loja (grade, cabecalho, carrossel,
+  vitrines, rodape). NAO vai para a Nuvemshop: la o proprio tema faz este papel.
+  A identidade visual fica toda em fatto-rio.css.
+*/
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-size:14px;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button,input,select{font:inherit;color:inherit}
+.container{max-width:1344px;margin:0 auto;padding:0 24px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* barra de anuncio */
+.section-advertising{text-align:center;padding:10px 16px}
+
+/* cabecalho: logo a esquerda, busca e icones; menu embaixo (igual ao Rio) */
+.head-main{position:sticky;top:0;z-index:20}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px}
+.head-logo img{height:56px;width:auto}
+.head-utilities{display:flex;align-items:center;gap:22px}
+.search-form{display:flex;align-items:center;width:300px}
+.search-input{flex:1;border:0;background:none;outline:0;padding:8px 0}
+.head-utilities svg,.search-form svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.4}
+.cart-count{position:relative}
+.cart-count span{position:absolute;top:-6px;right:-9px;width:16px;height:16px;border-radius:50%;font-size:9px;display:grid;place-items:center}
+.nav-desktop-list{display:flex;justify-content:center;gap:40px;height:48px;align-items:center}
+.btn-menu{display:none;background:none;border:0}
+
+/* carrossel principal */
+.section-slider{position:relative}
+.nube-slider-home{position:relative;overflow:hidden}
+.swiper-wrapper{display:flex;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.swiper-slide{flex:0 0 100%}
+.swiper-slide img{width:100%;height:auto}
+.swiper-pagination{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px}
+.swiper-pagination-bullet{width:9px;height:9px;border-radius:50%;border:0;cursor:pointer}
+.swiper-button-prev,.swiper-button-next{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;cursor:pointer;display:grid;place-items:center;z-index:2}
+.swiper-button-prev{left:16px}.swiper-button-next{right:16px}
+
+/* banners (categorias, promocional, novidades) */
+.section-banners-home{padding:24px 0 0}
+.banners-row{display:grid;gap:16px}
+.banners-row.cols-4{grid-template-columns:repeat(4,1fr)}
+.banners-row.cols-2{grid-template-columns:1fr 1fr}
+.banners-row.cols-1{grid-template-columns:1fr}
+.textbanner{position:relative;overflow:hidden}
+.textbanner-image img{width:100%;height:auto}
+
+/* informacoes de compra (frete, pagamento, seguranca) */
+.section-informative-banners .row{display:grid;grid-template-columns:repeat(4,1fr)}
+.informative-item{display:flex;gap:14px;align-items:center;padding:26px 28px}
+
+/* vitrines de produtos */
+.section-featured-home{padding:96px 0 0}
+.section-title{text-align:center}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:44px 20px}
+.item-product{position:relative}
+.item-image{position:relative;aspect-ratio:2/3;overflow:hidden}
+.item-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:opacity .5s}
+.item-image .item-image-secondary{opacity:0}
+.item-product:hover .item-image-secondary{opacity:1}
+.item-colors{display:flex;gap:6px}
+.item-colors-bullet{width:14px;height:14px;border-radius:50%}
+
+/* newsletter */
+.section-newsletter-home{padding:96px 24px;text-align:center}
+.newsletter-form{display:flex;max-width:460px;margin:24px auto 0}
+.newsletter-form input{flex:1;padding:14px 0;border:0;background:none;outline:0}
+
+/* rodape */
+.js-footer{padding:72px 0 32px}
+.footer-row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:64px}
+.footer-newsletter{margin:0}
+.footer-menu-item{margin-bottom:10px}
+.footer-legal{display:flex;justify-content:space-between;margin-top:56px;padding-top:24px}
+
+/* botao do WhatsApp */
+.btn-whatsapp{position:fixed;right:24px;bottom:24px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;z-index:30}
+.btn-whatsapp svg{width:28px;height:28px}
+
+/* pagina de produto */
+.breadcrumbs{padding:24px 0;font-size:12px}
+.product-row{display:grid;grid-template-columns:88px 1fr 460px;gap:24px 32px;align-items:start}
+.product-thumbs{display:flex;flex-direction:column;gap:12px}
+.product-thumb{aspect-ratio:2/3;overflow:hidden;cursor:pointer;border:0;padding:0;background:none}
+.product-thumb img{width:100%;height:100%;object-fit:cover}
+.product-slider{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product-slider-image{aspect-ratio:2/3;overflow:hidden}
+.product-slider-image img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.product-slider-image.destaque{grid-column:1/-1;aspect-ratio:1/1.1}
+/* fotos de campanha tem a logo no canto de cima a direita: mostra so a parte da esquerda */
+.product-slider-image,.product-thumb{position:relative}
+.sem-logo img{position:absolute;left:0;top:0;width:145% !important;height:auto !important;max-width:none}
+.product-info{position:sticky;top:150px}
+.form-group{margin-top:26px}
+.btn-variants{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn-variant{min-width:54px;height:48px;padding:0 14px;cursor:pointer}
+.btn-variant-color{width:40px;min-width:40px;height:40px;border-radius:50%;padding:0}
+.product-buy{display:grid;grid-template-columns:110px 1fr;gap:10px;margin-top:30px}
+.form-control{height:56px;padding:0 14px;width:100%}
+.shipping-calculator-form{display:flex;gap:8px;margin-top:10px}
+.user-content{margin-top:10px}
+.product-mobile-bar{display:none}
+
+@media (max-width:767px){
+  .container{padding:0 16px}
+  .head-row{height:64px}
+  .head-logo{position:absolute;left:50%;transform:translateX(-50%)}
+  .head-logo img{height:38px}
+  .search-form,.nav-desktop{display:none}
+  .btn-menu{display:block}
+  .head-utilities{gap:16px}
+  .swiper-button-prev,.swiper-button-next{display:none}
+  .banners-row.cols-4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 16px;margin:0 -16px;scrollbar-width:none}
+  .banners-row.cols-4 .textbanner{flex:0 0 62%;scroll-snap-align:start}
+  .banners-row.cols-2{grid-template-columns:1fr}
+  .section-informative-banners .row{grid-template-columns:1fr 1fr}
+  .informative-item{padding:16px 12px;gap:10px}
+  .section-featured-home{padding-top:64px}
+  .products-grid{grid-template-columns:1fr 1fr;gap:30px 10px}
+  .footer-row{grid-template-columns:1fr;gap:34px}
+  .footer-legal{flex-direction:column;gap:8px}
+  .btn-whatsapp{right:16px;bottom:16px;width:52px;height:52px}
+  .product-row{grid-template-columns:1fr;gap:0}
+  .product-thumbs{display:none}
+  .product-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+  .product-slider-image,.product-slider-image.destaque{flex:0 0 86%;aspect-ratio:2/3;scroll-snap-align:center}
+  .product-info{position:static;padding-top:24px}
+  .product-mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px 16px;gap:14px;align-items:center}
+  .product-page .btn-whatsapp{bottom:92px}
+}

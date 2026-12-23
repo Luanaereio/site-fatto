@@ -1,0 +1,149 @@
+/*
+  FATTO A MANO - identidade visual para o tema RIO da Nuvemshop
+  -------------------------------------------------------------
+  Este arquivo e usado de dois jeitos:
+    1. no site em codigo (index.html e produto.html);
+    2. colado na Nuvemshop em Loja online > Layout > Editar layout > Edicao avancada > CSS
+       (se o seu plano mostrar essa opcao). Ver nuvemshop/GUIA.md.
+  Os seletores sao os nomes que o proprio tema Rio usa (lidos da loja em 23/12/2026).
+  O !important existe porque o tema aplica as cores dele com prioridade alta.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root{
+  --fm-papel:#F2ECE2; --fm-marfim:#FAF7F1; --fm-tinta:#1E1915; --fm-tinta-2:#5A5048;
+  --fm-cafe:#8F5F35; --fm-cafe-esc:#2E2119; --fm-ouro:#B08D5B; --fm-linha:rgba(30,25,21,.14);
+  --fm-serif:'Bodoni Moda',Georgia,serif; --fm-texto:'EB Garamond',Georgia,serif; --fm-sans:'Poppins',Arial,sans-serif;
+}
+
+/* ---------- base ---------- */
+body{background:var(--fm-marfim) !important;color:var(--fm-tinta) !important;font-family:var(--fm-sans) !important;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+
+/* ---------- barra de anuncio ---------- */
+.section-advertising,.adbar{background:var(--fm-cafe-esc) !important;color:#EADFCB !important;font-size:11px !important;letter-spacing:.24em;text-transform:uppercase}
+.section-advertising b,.adbar b{color:#fff;font-weight:600}
+
+/* ---------- cabecalho ---------- */
+.head-main{background:var(--fm-marfim) !important;color:var(--fm-tinta) !important;border-bottom:1px solid var(--fm-linha)}
+.head-main svg{stroke:var(--fm-tinta)}
+.search-form,.head-main .search-input{border:0 !important;border-bottom:1px solid var(--fm-linha) !important;border-radius:0 !important;background:transparent !important;color:var(--fm-tinta) !important;font-size:13px}
+.cart-count span,.js-cart-widget-amount{background:var(--fm-cafe) !important;color:#fff !important}
+.nav-desktop{border-top:1px solid var(--fm-linha)}
+.nav-desktop .nav-list-link{font-family:var(--fm-sans) !important;font-size:11.5px !important;font-weight:500 !important;letter-spacing:.22em !important;text-transform:uppercase;color:var(--fm-tinta) !important;padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .25s}
+.nav-desktop .nav-list-link:hover{border-bottom-color:var(--fm-tinta)}
+
+/* ---------- carrossel ---------- */
+.swiper-pagination-bullet{background:rgba(30,25,21,.25) !important;opacity:1 !important}
+.swiper-pagination-bullet-active{background:var(--fm-tinta) !important;width:28px !important;border-radius:5px !important}
+.section-slider .swiper-button-prev,.section-slider .swiper-button-next{background:rgba(250,247,241,.9) !important;color:var(--fm-tinta) !important;border-radius:50%}
+
+/* ---------- banners ---------- */
+.section-banners-home .textbanner{border-radius:0 !important}
+.textbanner-image img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.textbanner:hover .textbanner-image img{transform:scale(1.03)}
+/* o texto vai gravado na imagem: o texto do proprio tema fica escondido */
+.textbanner-text{display:none !important}
+
+/* ---------- faixa de beneficios ---------- */
+.section-informative-banners{background:var(--fm-marfim);border-bottom:1px solid var(--fm-linha);border-top:1px solid var(--fm-linha)}
+.informative-item + .informative-item{border-left:1px solid var(--fm-linha)}
+.informative-item svg{width:28px;height:28px;stroke:var(--fm-cafe);fill:none;stroke-width:1.2;flex:none}
+.informative-item b{display:block;font-size:12.5px;font-weight:500;letter-spacing:.03em}
+.informative-item small{font-size:12px;color:var(--fm-tinta-2)}
+
+/* ---------- titulos das vitrines ---------- */
+.section-title,.js-products-featured-title,.js-products-new-title{font-family:var(--fm-serif) !important;font-weight:400 !important;font-size:54px !important;line-height:1.04 !important;letter-spacing:-.01em;color:var(--fm-tinta) !important;text-transform:none !important;margin-bottom:46px !important}
+.section-title::before{display:block;font-family:var(--fm-sans);font-size:11px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--fm-cafe);margin-bottom:16px}
+.js-products-featured-title::before{content:'Os essenciais'}
+.js-products-new-title::before{content:'Acabou de chegar'}
+
+/* ---------- cartao de produto ---------- */
+.item-product .item-image{background:#F1EEE9}
+.item-product .item-name,.js-item-name{font-family:var(--fm-texto) !important;font-size:20px !important;font-weight:400 !important;line-height:1.25 !important;color:var(--fm-tinta) !important;text-transform:none !important;margin-top:16px}
+.item-product .item-price,.item-product .js-price-display{font-family:var(--fm-sans) !important;font-size:14px !important;font-weight:500 !important;color:var(--fm-tinta) !important}
+.item-product .price-compare{color:var(--fm-tinta-2) !important;font-weight:400}
+.item-product .item-installments{font-size:12px;color:var(--fm-tinta-2)}
+.item-colors{margin-top:10px}
+.item-colors-bullet{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);border:0 !important}
+.item-colors-bullet-more{font-size:11px;color:var(--fm-tinta-2)}
+.label-accent,.label-primary,.item-product .label{background:var(--fm-marfim) !important;color:var(--fm-tinta) !important;font-family:var(--fm-sans);font-size:10px !important;letter-spacing:.2em;text-transform:uppercase;border-radius:0 !important;font-weight:500}
+
+/* ---------- botoes ---------- */
+.btn-primary{background:var(--fm-tinta) !important;border:1px solid var(--fm-tinta) !important;color:var(--fm-marfim) !important;border-radius:0 !important;font-family:var(--fm-sans) !important;font-size:12px !important;font-weight:500 !important;letter-spacing:.26em !important;text-transform:uppercase;min-height:54px;transition:background .25s}
+.btn-primary:hover{background:var(--fm-cafe) !important;border-color:var(--fm-cafe) !important}
+.btn-secondary{background:transparent !important;border:1px solid var(--fm-tinta) !important;color:var(--fm-tinta) !important;border-radius:0 !important;letter-spacing:.2em;text-transform:uppercase;font-size:11.5px !important}
+.btn-whatsapp{background:var(--fm-tinta) !important;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.btn-whatsapp svg{fill:#fff}
+
+/* ---------- newsletter ---------- */
+.section-newsletter-home{background:var(--fm-papel) !important;color:var(--fm-tinta) !important}
+.section-newsletter-home .h4,.section-newsletter-home h2,.js-home-newsletter-title{font-family:var(--fm-serif) !important;font-weight:400 !important;font-size:46px !important;line-height:1.05 !important;text-transform:none !important;color:var(--fm-tinta) !important}
+.js-home-newsletter-text,.section-newsletter-home p{font-family:var(--fm-texto);font-size:19px;color:var(--fm-tinta-2) !important}
+.newsletter-form{border-bottom:1px solid var(--fm-tinta)}
+.newsletter-form input,.section-newsletter-home .form-control{background:transparent !important;border:0 !important;border-radius:0 !important;color:var(--fm-tinta) !important}
+.newsletter-btn{background:none !important;border:0 !important;color:var(--fm-tinta) !important;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+
+/* ---------- rodape ---------- */
+.js-footer,footer{background:var(--fm-cafe-esc) !important;color:#D9CDB9 !important}
+.js-footer h3,.js-footer h4,.js-footer .h6,.footer-title{font-family:var(--fm-sans) !important;font-size:11px !important;font-weight:500 !important;letter-spacing:.3em !important;text-transform:uppercase;color:var(--fm-ouro) !important;margin-bottom:20px}
+.footer-menu-link,.js-footer a{color:#D9CDB9 !important;font-size:14px}
+.footer-menu-link:hover{color:#fff !important}
+.js-footer .newsletter-form{border-bottom-color:rgba(217,205,185,.4)}
+.js-footer .newsletter-form input,.js-footer .form-control{color:#EADFCB !important}
+.js-footer .newsletter-form input::placeholder{color:#A8987F}
+.js-footer .newsletter-btn{color:#EADFCB !important}
+.footer-text{font-family:var(--fm-texto);font-size:17px;line-height:1.5;color:#CDBFA8;max-width:330px;margin-top:22px}
+.footer-legal{border-top:1px solid rgba(217,205,185,.18);color:#9C8D76 !important;font-size:11px;letter-spacing:.06em}
+.footer-legal a{color:#9C8D76 !important}
+
+/* ---------- pagina de produto ---------- */
+.breadcrumbs,.breadcrumbs a{color:var(--fm-tinta-2) !important;letter-spacing:.06em}
+.breadcrumbs .active,.breadcrumbs b{color:var(--fm-tinta) !important;font-weight:500}
+.product-slider-image,.product-thumb{background:#F1EEE9}
+.js-product-name{font-family:var(--fm-serif) !important;font-weight:400 !important;font-size:44px !important;line-height:1.06 !important;text-transform:none !important;color:var(--fm-tinta) !important}
+#price_display,.product-price.js-price-display,.product-info .js-price-display{font-family:var(--fm-serif) !important;font-weight:400 !important;font-size:34px !important;color:var(--fm-tinta) !important}
+.product-installments,.product-installments *{color:var(--fm-tinta-2) !important;font-size:13px}
+.form-label{font-size:11.5px !important;font-weight:500 !important;letter-spacing:.16em !important;text-transform:uppercase;color:var(--fm-tinta) !important}
+.form-select,.form-control{border:1px solid var(--fm-linha) !important;border-radius:0 !important;background-color:var(--fm-marfim) !important}
+.btn-variant:not(.btn-variant-color){background:var(--fm-marfim) !important;border:1px solid var(--fm-linha) !important;border-radius:0 !important;color:var(--fm-tinta) !important;font-size:13px;font-weight:500;letter-spacing:.06em}
+.btn-variant:not(.btn-variant-color).selected,.btn-variant:not(.btn-variant-color)[aria-pressed="true"]{background:var(--fm-tinta) !important;border-color:var(--fm-tinta) !important;color:var(--fm-marfim) !important}
+/* bolinha de cor: a cor vem do proprio tema, aqui so a forma e o contorno */
+.btn-variant-color{border:0 !important;border-radius:50% !important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+.btn-variant-color.selected,.btn-variant-color[aria-pressed="true"]{outline:1px solid var(--fm-tinta);outline-offset:4px}
+.shipping-calculator-form,.js-shipping-calculator-form{background:var(--fm-papel);padding:16px}
+.user-content,.product-description{font-family:var(--fm-texto) !important;font-size:18px !important;line-height:1.55 !important;color:var(--fm-tinta-2) !important}
+.product-mobile-bar{background:var(--fm-marfim);border-top:1px solid var(--fm-linha)}
+.titulo-relacionados::before,.js-related-products-title::before{content:'Complete o look'}
+
+/* ---------- extras: aparecem quando colocados na descricao do produto (editor em HTML) ---------- */
+.cupom-produto{display:flex;align-items:center;gap:12px;margin-top:18px;background:var(--fm-papel);padding:12px 16px;font-size:13px}
+.cupom-produto span{font-weight:600;letter-spacing:.16em;border:1px dashed var(--fm-cafe);color:var(--fm-cafe);padding:3px 8px;font-size:11.5px}
+.rotulo-fm{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--fm-cafe)}
+.product-medidas{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:center;background:var(--fm-papel);padding:70px 80px;margin-top:110px}
+.product-medidas h2{font-family:var(--fm-serif);font-weight:400;font-size:46px;line-height:1.05;margin-top:16px}
+.product-medidas h2 em{font-style:italic;color:var(--fm-cafe)}
+.product-medidas p{font-family:var(--fm-texto);font-size:19px;color:var(--fm-tinta-2);margin-top:18px}
+.tabela-medidas table,.user-content table{width:100%;border-collapse:collapse;font-family:var(--fm-sans);font-size:13px;background:var(--fm-marfim)}
+.tabela-medidas th,.user-content th{background:var(--fm-cafe);color:#fff;font-weight:500;letter-spacing:.12em;padding:13px 8px;font-size:11.5px}
+.tabela-medidas td,.user-content td{text-align:center;padding:13px 8px;border-bottom:1px solid var(--fm-linha);color:var(--fm-tinta-2)}
+.tabela-medidas td:first-child,.user-content td:first-child{text-align:left;padding-left:16px;color:var(--fm-tinta);font-weight:500}
+.tabela-medidas .nota{font-size:11.5px;color:var(--fm-cafe);margin-top:12px}
+
+@media (max-width:767px){
+  .section-advertising{font-size:9.5px !important;letter-spacing:.16em}
+  .section-title,.js-products-featured-title,.js-products-new-title{font-size:34px !important;margin-bottom:28px !important}
+  .item-product .item-name,.js-item-name{font-size:16px !important;margin-top:10px}
+  .item-product .item-installments{font-size:11px}
+  .informative-item + .informative-item{border-left:0}
+  .informative-item:nth-child(even){border-left:1px solid var(--fm-linha)}
+  .informative-item:nth-child(-n+2){border-bottom:1px solid var(--fm-linha)}
+  .informative-item b{font-size:11.5px}.informative-item small{font-size:11px}
+  .informative-item svg{width:22px;height:22px}
+  .section-newsletter-home .h4,.section-newsletter-home h2,.js-home-newsletter-title{font-size:34px !important}
+  .js-product-name{font-size:32px !important}
+  #price_display,.product-info .js-price-display{font-size:28px !important}
+  .product-medidas{grid-template-columns:1fr;gap:28px;padding:44px 18px;margin:70px -16px 0}
+  .product-medidas h2{font-size:34px}
+  .tabela-medidas table{font-size:12px}
+  .tabela-medidas th,.tabela-medidas td{padding:10px 3px}
+}
