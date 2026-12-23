@@ -3,30 +3,43 @@
 const LOJA = 'https://fattoamano.com.br';
 const ZAP = 'https://wa.me/5511920526328';
 
-// Produtos ativos na loja em 23/12/2026 (nome, preco e endereco da Nuvemshop)
+// Produtos ativos na loja em 23/12/2026: nome, preco, endereco, cores e tamanhos lidos da Nuvemshop.
+// cores: [nome na loja, cor da bolinha, foto daquela cor em img/produtos/<id>/ (null = loja sem foto certa)]
+// A primeira cor e a que abre a pagina e aparece no cartao; a segunda aparece ao passar o mouse.
 const PRODUTOS = [
-  { id: 'polo-95', nome: 'Polo 95% Algodão', preco: 236, cat: 'Polos', img: 'polo95', cod: '2601102', url: '/produtos/polo-95-algodao-fatto-a-mano-k0lq6/', tams: 'P M G GG EXG',
-    cores: [['Marrom', '#8a5a3c'], ['Marinho', '#1f2a4d'], ['Cinza', '#c9c5bd'], ['Branco', '#f5f5f5'], ['Preto', '#1a1a1a']],
+  { id: 'polo-95', nome: 'Polo 95% Algodão', preco: 236, cat: 'Polos', cod: '2601102', url: '/produtos/polo-95-algodao-fatto-a-mano-k0lq6/', tams: 'P M G GG EXG',
+    cores: [['Marrom', '#8a5a3c', 'marrom.webp'], ['Azul Marinho', '#1f2a4d', 'azul-marinho.webp'], ['Cinza Mescla', '#b9b6b0', 'cinza-mescla.webp'], ['Branco', '#f5f5f5', 'branco.webp'], ['Preto', '#1a1a1a', 'preto.webp']],
     desc: 'Malha 95% algodão com toque macio e caimento slim. Vai bem com calça de alfaiataria no escritório e com chino no fim de semana.' },
-  { id: 'camisa-100', nome: 'Camisa 100% Algodão', preco: 300, cat: 'Camisas', img: 'camisa100', cod: '2601201', url: '/produtos/camisa-100-algodao-fatto-a-mano-1ci6q/', tams: 'P M G GG EXG', selo: 'Novo',
-    cores: [['Branco', '#f4f4f2'], ['Marinho', '#1d2742'], ['Bege', '#d8c8ad'], ['Grafite', '#5d5853'], ['Azul', '#1f3f7a'], ['Vinho', '#7a1420']],
+  { id: 'camisa-100', nome: 'Camisa 100% Algodão', preco: 300, cat: 'Camisas', cod: '2601201', url: '/produtos/camisa-100-algodao-fatto-a-mano-1ci6q/', tams: '2 3 4 5 6', selo: 'Novo',
+    // na loja, "Azul Escuro" esta ligada a mesma foto da Vinho: fica sem foto ate corrigirem o cadastro
+    cores: [['Vinho', '#7a1420', 'vinho.webp'], ['Branco', '#f4f4f2', 'branco.webp'], ['Azul Marinho', '#1d2742', 'azul-marinho.webp'], ['Bege', '#d8c8ad', 'bege.webp'], ['Cinza Escuro', '#5d5853', 'cinza-escuro.webp'], ['Azul Escuro', '#1f3f7a', null]],
     desc: 'Tecido 100% algodão, colarinho firme e modelagem slim. A camisa que resolve da reunião ao jantar.' },
-  { id: 'calca-ajuste', nome: 'Calça Algodão com Elastano Bolso Faca com Ajuste', preco: 436, cat: 'Calças', img: 'calca-ajuste', url: '/produtos/calca-algodao-com-elastano-bolso-faca-com-ajuste-fatto-a-mano-1wmow/', tams: '38 40 42 44 46 48',
-    cores: [['Preto', '#1a1a1a'], ['Marinho', '#1d2742'], ['Bege', '#b8a17d']],
+  { id: 'calca-ajuste', nome: 'Calça Algodão com Elastano Bolso Faca com Ajuste', preco: 436, cat: 'Calças', url: '/produtos/calca-algodao-com-elastano-bolso-faca-com-ajuste-fatto-a-mano-1wmow/', tams: '38 40 42 44 46 48 50',
+    cores: [['Kaki', '#b8a17d', 'kaki.webp'], ['Preto', '#1a1a1a', 'preto.webp'], ['Azul Marinho', '#1d2742', 'azul-marinho.webp']],
     desc: 'Algodão com elastano, bolso faca e ajuste lateral na cintura. Conforto de verdade com cara de alfaiataria.' },
-  { id: 'polo-poliamida', nome: 'Polo Poliamida com Elastano', preco: 236, cat: 'Polos', img: 'polopoli', cod: '2601101', url: '/produtos/polo-poliamida-com-elastano-fatto-a-mano-15h89/', tams: 'P M G GG EXG',
-    cores: [['Preto', '#1a1a1a'], ['Marinho', '#1d2742']],
+  { id: 'polo-poliamida', nome: 'Polo Poliamida com Elastano', preco: 236, cat: 'Polos', cod: '2601101', url: '/produtos/polo-poliamida-com-elastano-fatto-a-mano-15h89/', tams: 'P M G GG EXG',
+    cores: [['Azul Marinho', '#1d2742', 'azul-marinho.webp'], ['Preto', '#1a1a1a', 'preto.webp']],
     desc: 'Poliamida com elastano: leve, fresca e sem amassar. Caimento slim que acompanha o corpo.' },
-  { id: 'camisa-social', nome: 'Camisa Social Algodão com Elastano', preco: 300, cat: 'Camisas', img: 'camisasocial', cod: '2601200', url: '/produtos/camisa-social-algodao-com-elastano-fatto-a-mano-181ib/', tams: 'P M G GG EXG',
-    cores: [['Branco', '#f4f4f2'], ['Azul claro', '#bcd2ea'], ['Preto', '#1a1a1a']],
+  { id: 'camisa-social', nome: 'Camisa Social Algodão com Elastano', preco: 300, cat: 'Camisas', cod: '2601200', url: '/produtos/camisa-social-algodao-com-elastano-fatto-a-mano-181ib/', tams: '2 3 4 5 6',
+    cores: [['Azul Médio', '#a9c3e0', 'azul-medio.webp'], ['Branco', '#f4f4f2', 'branco.webp'], ['Preto', '#1a1a1a', 'preto.webp'], ['Azul Marinho', '#1d2742', 'azul-marinho.webp'], ['Cinza', '#9a9a9a', 'cinza.webp'], ['Bege', '#d6c7ab', 'bege.webp']],
     desc: 'Algodão com elastano para a camisa social que se move com você. Caimento slim e acabamento de alfaiataria.' },
-  { id: 'calca-poliamida', nome: 'Calça Poliamida com Elastano Bolso Faca', preco: 436, cat: 'Calças', img: 'calcapoli', url: '/produtos/calca-poliamida-com-elastano-bolso-faca-fatto-a-mano-1kkmv/', tams: '38 40 42 44 46 48',
-    cores: [['Preto', '#1a1a1a'], ['Bege', '#cdbb9b'], ['Grafite', '#4a4a4a']],
+  { id: 'calca-poliamida', nome: 'Calça Poliamida com Elastano Bolso Faca', preco: 436, cat: 'Calças', url: '/produtos/calca-poliamida-com-elastano-bolso-faca-fatto-a-mano-1kkmv/', tams: '38 40 42 44 46 48 50',
+    cores: [['Cinza Escuro', '#4a4a4a', 'cinza-escuro.webp'], ['Preto', '#1a1a1a', 'preto.webp'], ['Areia', '#cdbb9b', 'areia.webp']],
     desc: 'Poliamida com elastano e bolso faca. Leve, não amassa e fica impecável o dia todo.' },
-  { id: 'costume', nome: 'Costume PV com Elastano', preco: 1120, cat: 'Costumes', img: 'costume', cod: '2601105', url: '/produtos/costume-pv-com-elastano-fatto-a-mano-oiict/', tams: '46 48 50 52 54 56',
-    cores: [['Preto', '#1a1a1a'], ['Marinho', '#22305a'], ['Cinza', '#8b8b8b']],
+  { id: 'costume', nome: 'Costume PV com Elastano', preco: 1120, cat: 'Costumes', cod: '2601105', url: '/produtos/costume-pv-com-elastano-fatto-a-mano-oiict/', tams: '46 48 50 52 54 56 58',
+    cores: [['Cinza', '#8b8b8b', 'cinza.webp'], ['Preto', '#1a1a1a', 'preto.webp'], ['Azul', '#22305a', 'azul.webp']],
     desc: 'Paletó e calça em PV com elastano. O costume completo para casamentos, reuniões e ocasiões especiais.' },
 ];
+const fotoCor = (p, i) => { const c = p.cores[i] || p.cores[0]; return c[2] ? `img/produtos/${p.id}/${c[2]}` : null; };
+
+// Sacola de demonstracao (fica so no navegador; na loja real quem cuida e a Nuvemshop)
+const SACOLA = {
+  ler() { try { return JSON.parse(localStorage.getItem('fm-sacola')) || []; } catch (e) { return []; } },
+  gravar(itens) { try { localStorage.setItem('fm-sacola', JSON.stringify(itens)); } catch (e) { /* sem armazenamento: a demo segue sem guardar */ } SACOLA.contar(); },
+  por(id, cor, tam, qtd = 1) { const it = SACOLA.ler(); const x = it.find((y) => y.id === id && y.cor === cor && y.tam === tam); if (x) x.qtd += qtd; else it.push({ id, cor, tam, qtd }); SACOLA.gravar(it); },
+  contar() { const n = SACOLA.ler().reduce((s, x) => s + x.qtd, 0); document.querySelectorAll('.cart-count span').forEach((e) => { e.textContent = n; }); },
+  itens() { return SACOLA.ler().map((x) => ({ ...x, p: PRODUTOS.find((p) => p.id === x.id) })).filter((x) => x.p); },
+};
 
 const brl = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const IC = {
@@ -44,8 +57,8 @@ function cabecalho() {
   <a class="head-logo" href="index.html"><img src="img/marca/lockup-escuro.png" alt="Fatto a Mano - Alfaiataria Contemporânea"></a>
   <div class="head-utilities">
     <form class="search-form" role="search" onsubmit="return false">${IC.busca}<input class="search-input" placeholder="O que você está buscando?" aria-label="Buscar"></form>
-    <a href="${LOJA}/account/login/" aria-label="Minha conta">${IC.conta}</a>
-    <a class="cart-count" href="${LOJA}/comprar/" aria-label="Sacola">${IC.sacola}<span>0</span></a>
+    <a href="conta.html" aria-label="Minha conta">${IC.conta}</a>
+    <a class="cart-count" href="carrinho.html" aria-label="Sacola">${IC.sacola}<span>0</span></a>
   </div></div>
   <nav class="nav-desktop"><ul class="nav-desktop-list">
     ${[['Roupas', '/masculino/'], ['Polos', '/masculino/polos1/'], ['Camisas', '/masculino/camisas/'], ['Calças', '/masculino/calcas-1tf8d/'], ['Costumes', '/masculino/costumes-13ykz/'], ['Acessórios', '/acessorios/'], ['Atacado / Uniformes', '/atacado/']]
@@ -73,8 +86,8 @@ function rodape() {
 function cartao(p) {
   return `<div class="item-product js-item-product">
   <a class="item-link" href="produto.html?p=${p.id}"><div class="item-image">
-    <img class="item-image-featured" src="img/produtos/${p.img}-1.webp" alt="${p.nome}" loading="lazy">
-    <img class="item-image-secondary" src="img/produtos/${p.img}-2.webp" alt="" loading="lazy">
+    <img class="item-image-featured" src="${fotoCor(p, 0)}" alt="${p.nome}" loading="lazy">
+    ${fotoCor(p, 1) ? `<img class="item-image-secondary" src="${fotoCor(p, 1)}" alt="" loading="lazy">` : ''}
     ${p.selo ? `<span class="label label-accent" style="position:absolute;left:12px;top:12px;padding:6px 10px">${p.selo}</span>` : ''}
   </div></a>
   <div class="item-description">
@@ -106,5 +119,9 @@ function carrossel(el) {
   vai(0);
 }
 
-document.body.insertAdjacentHTML('afterbegin', cabecalho());
-document.body.insertAdjacentHTML('beforeend', rodape());
+// paginas com a classe "sem-moldura" (o checkout) montam o proprio cabecalho enxuto, sem menu e sem rodape
+if (!document.body.classList.contains('sem-moldura')) document.body.insertAdjacentHTML('afterbegin', cabecalho());
+if (!document.body.classList.contains('sem-moldura')) document.body.insertAdjacentHTML('beforeend', rodape());
+// ?demo=1 enche a sacola vazia com duas pecas (para mostrar sacola e checkout sem precisar clicar)
+if (new URLSearchParams(location.search).get('demo') && !SACOLA.ler().length) SACOLA.gravar([{ id: 'polo-95', cor: 'Marrom', tam: 'M', qtd: 1 }, { id: 'calca-ajuste', cor: 'Kaki', tam: '42', qtd: 1 }]);
+SACOLA.contar();

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finalizar compra | Fatto a Mano</title>
+<link rel="stylesheet" href="css/rio-base.css">
+<link rel="stylesheet" href="css/fatto-rio.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body class="sem-moldura">
+<!--
+  Checkout em 3 etapas (dados, entrega, pagamento) + pedido confirmado.
+  SO O VISUAL: nao cobra nada e nao cria pedido. Na Nuvemshop o checkout e o da plataforma
+  (aceita logo e cores); esta pagina e a referencia de como deve ficar.
+-->
+<header class="chk-topo"><div class="container">
+  <a href="index.html"><img src="img/marca/lockup-escuro.png" alt="Fatto a Mano"></a>
+  <div class="seguro"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Ambiente seguro</span></div>
+</div></header>
+
+<main class="container" id="tela"></main>
+
+<script src="js/loja.js"></script>
+<script>
+  const itens = SACOLA.itens();
+  let cupom = null, freteSacola = null;
+  try { cupom = sessionStorage.getItem('fm-cupom'); freteSacola = JSON.parse(sessionStorage.getItem('fm-frete')); } catch (e) { /* sem armazenamento */ }
+  const est = { passo: 1, dados: {}, entrega: null, pag: 'pix' };
+  const ENTREGAS = [
+    { id: 'motoboy', n: 'Entrega expressa', d: 'São Paulo Capital · em até 2 dias úteis', v: 19.9 },
+    { id: 'sedex', n: 'SEDEX', d: 'de 2 a 4 dias úteis', v: 34.9 },
+    { id: 'pac', n: 'PAC', d: 'de 5 a 9 dias úteis', v: 24.9 },
+    { id: 'retirar', n: 'Retirar na loja', d: 'Cantareira Norte Shopping · pronto em 1 dia útil', v: 0 },
+  ];
+  const sub = itens.reduce((s, x) => s + x.qtd * x.p.preco, 0);
+  const desc = cupom === 'FATTO10' ? sub * 0.1 : 0;
+  const valEntrega = () => (est.entrega ? ENTREGAS.find((e) => e.id === est.entrega).v : null);
+  const total = () => sub - desc + (valEntrega() || 0);
+  const $ = (s) => document.getElementById(s);
+
+  const resumo = () => `<aside class="resumo"><h2>Seu pedido</h2>
+    <div class="mini-itens">${itens.map((x) => { const ic = x.p.cores.findIndex((c) => c[0] === x.cor); return `<div class="mini-item"><div class="ft"><img src="${fotoCor(x.p, ic) || fotoCor(x.p, 0)}" alt=""><em>${x.qtd}</em></div><div><b>${x.p.nome}</b><small>${x.cor} · ${x.tam}</small></div><span>${brl(x.qtd * x.p.preco)}</span></div>`; }).join('')}</div>
+    <div class="linha-total"><span>Subtotal</span><span>${brl(sub)}</span></div>
+    ${desc ? `<div class="linha-total desc"><span>Cupom ${cupom}</span><span>− ${brl(desc)}</span></div>` : ''}
+    <div class="linha-total"><span>Entrega</span><span>${valEntrega() === null ? 'na próxima etapa' : (valEntrega() ? brl(valEntrega()) : 'Grátis')}</span></div>
+    <div class="linha-total grande"><span>Total</span><b>${brl(total())}</b></div>
+    <div class="parc">em até 18x no cartão</div>
+    ${cupom ? '' : `<div class="campo-linha"><input class="form-control" id="cupom" placeholder="Cupom de desconto"><button class="btn btn-secondary" data-a="cupom">Aplicar</button></div>`}
+    <div class="selos"><span>PIX</span><span>VISA</span><span>MASTER</span><span>ELO</span><span>AMEX</span><span>BOLETO</span></div></aside>`;
+
+  const campo = (id, rot, ph = '', extra = '') => `<div class="campo ${extra}"><label for="${id}">${rot}</label><input class="form-control" id="${id}" placeholder="${ph}" value="${est.dados[id] || ''}"></div>`;
+  const passos = () => `<div class="passos">${['Sacola', 'Dados', 'Entrega', 'Pagamento'].map((t, i) => (i <= est.passo ? `<b>${t}</b>` : `<span>${t}</span>`)).join('<i></i>')}</div>`;
+
+  function blocoDados() {
+    if (est.passo > 1) return `<div class="bloco fechado"><div class="cab-bloco"><h2><span>01</span>Seus dados</h2><button class="editar" data-ir="1">Alterar</button></div><div class="feito">${est.dados.nome || ''} · ${est.dados.email || ''}<br>${est.dados.tel || ''}</div></div>`;
+    return `<div class="bloco"><div class="cab-bloco"><h2><span>01</span>Seus dados</h2><a class="link-sutil" href="conta.html">Já tenho conta</a></div>
+      <div class="grade-campos">${campo('email', 'E-mail', 'voce@email.com', 'inteiro')}${campo('nome', 'Nome completo', 'Como está no documento')}${campo('cpf', 'CPF', '000.000.000-00')}${campo('tel', 'Celular com DDD', '(11) 90000-0000', 'inteiro')}</div>
+      <label class="checa" style="margin-top:16px"><input type="checkbox" checked> Quero receber novidades e condições exclusivas por e-mail</label>
+      <button class="btn btn-primary btn-block" data-a="dados" style="margin-top:22px">Continuar para a entrega</button></div>`;
+  }
+  function blocoEntrega() {
+    if (est.passo < 2) return `<div class="bloco fechado"><h2><span>02</span>Entrega</h2></div>`;
+    if (est.passo > 2) { const e = ENTREGAS.find((x) => x.id === est.entrega); return `<div class="bloco fechado"><div class="cab-bloco"><h2><span>02</span>Entrega</h2><button class="editar" data-ir="2">Alterar</button></div><div class="feito">${est.dados.rua || ''}, ${est.dados.num || ''} · ${est.dados.cep || ''}<br>${e.n}: ${e.d} · ${e.v ? brl(e.v) : 'Grátis'}</div></div>`; }
+    return `<div class="bloco"><h2><span>02</span>Entrega</h2>
+      <div class="grade-campos">${campo('cep', 'CEP', '00000-000')}<div></div>${campo('rua', 'Endereço', 'Rua, avenida', 'inteiro')}${campo('num', 'Número', '')}${campo('comp', 'Complemento', 'Apto, bloco (opcional)')}${campo('bairro', 'Bairro', '')}${campo('cidade', 'Cidade / UF', 'São Paulo / SP')}</div>
+      <div class="opcoes">${ENTREGAS.map((e, i) => `<label class="opcao-radio"><input type="radio" name="entrega" value="${e.id}" ${(est.entrega || 'motoboy') === e.id ? 'checked' : ''}><div><b>${e.n}</b><small>${e.d}</small></div><span class="val">${e.v ? brl(e.v) : 'Grátis'}</span></label>`).join('')}</div>
+      <div class="demo">Valores e prazos de exemplo: na loja real eles vêm do cálculo da Nuvemshop pelo CEP.</div>
+      <button class="btn btn-primary btn-block" data-a="entrega" style="margin-top:22px">Continuar para o pagamento</button></div>`;
+  }
+  function blocoPagamento() {
+    if (est.passo < 3) return `<div class="bloco fechado"><h2><span>03</span>Pagamento</h2></div>`;
+    const ops = [['pix', 'Pix', 'Aprovação na hora'], ['cartao', 'Cartão de crédito', 'Em até 18x'], ['boleto', 'Boleto bancário', 'Vence em 3 dias úteis']];
+    const form = {
+      pix: `<p class="feito">O código Pix aparece depois de finalizar. Você paga pelo app do banco e o pedido é aprovado na hora.</p>`,
+      cartao: `<div class="grade-campos">${campo('ccn', 'Número do cartão', '0000 0000 0000 0000', 'inteiro')}${campo('cnome', 'Nome impresso no cartão', '', 'inteiro')}${campo('cval', 'Validade', 'MM/AA')}${campo('ccvv', 'Código de segurança', 'CVV')}
+        <div class="campo inteiro"><label>Parcelas</label><select class="form-control form-select">${Array.from({ length: 6 }, (_, k) => `<option>${k + 1}x de ${brl(total() / (k + 1))}</option>`).join('')}<option>até 18x (com juros do Mercado Pago)</option></select></div></div>`,
+      boleto: `<p class="feito">O boleto é gerado depois de finalizar. O pedido é separado quando o pagamento for compensado (até 2 dias úteis).</p>`,
+    };
+    return `<div class="bloco"><h2><span>03</span>Pagamento</h2>
+      <div class="opcoes">${ops.map(([id, n, d]) => `<label class="opcao-radio"><input type="radio" name="pag" value="${id}" ${est.pag === id ? 'checked' : ''}><div><b>${n}</b><small>${d}</small></div></label>`).join('')}</div>
+      <div style="margin-top:8px">${form[est.pag]}</div>
+      <button class="btn btn-primary btn-block" data-a="finalizar" style="margin-top:24px">Finalizar compra · ${brl(total())}</button>
+      <div class="seguro" style="justify-content:center"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pagamento processado pelo Mercado Pago</div></div>`;
+  }
+  function confirmado() {
+    const num = 'FM' + String(Date.now()).slice(-6);
+    $('tela').innerHTML = `<div class="confirmado" style="padding-top:60px">
+      <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <span class="rotulo-fm">Pedido ${num}</span>
+      <h1 style="margin-top:12px">Obrigado, ${(est.dados.nome || 'cliente').split(' ')[0]}.</h1>
+      <p>${est.pag === 'pix' ? 'Pague com o Pix abaixo para confirmar o pedido.' : est.pag === 'boleto' ? 'Seu boleto foi gerado. Assim que compensar, começamos a separar.' : 'Pagamento aprovado. Você recebe a confirmação por e-mail.'}</p>
+      ${est.pag === 'pix' ? `<div class="bloco" style="text-align:left;margin-top:30px"><div class="pix-box"><div class="pix-qr" aria-label="QR Code de exemplo"></div><div><b style="font-weight:500">Pix copia e cola</b><div class="copia"><code>00020126580014BR.GOV.BCB.PIX0136exemplo-de-codigo-pix-fatto-a-mano</code><button class="btn btn-secondary" style="padding:0 14px">Copiar</button></div><p class="feito">Total: ${brl(total())} · válido por 30 minutos</p></div></div></div>` : ''}
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap"><a class="btn btn-primary" href="conta.html" style="padding:0 30px">Acompanhar pedido</a><a class="btn btn-secondary" href="index.html" style="display:inline-flex;align-items:center;padding:0 30px">Voltar à loja</a></div>
+      <div class="demo" style="margin-top:22px">Tela de demonstração: nenhum pagamento foi feito e nenhum pedido foi criado.</div></div>`;
+    SACOLA.gravar([]);
+  }
+
+  function desenhar() {
+    if (!itens.length) { $('tela').innerHTML = `<div class="vazia"><h2 class="section-title">Sua sacola está vazia</h2><p>Escolha suas peças antes de finalizar.</p><a class="btn btn-primary" href="index.html">Ver a coleção</a></div>`; return; }
+    $('tela').innerHTML = passos() + `<div class="duas"><div>${blocoDados()}${blocoEntrega()}${blocoPagamento()}</div>${resumo()}</div>`;
+  }
+  const guardar = () => document.querySelectorAll('#tela input.form-control').forEach((i) => { est.dados[i.id] = i.value; });
+
+  $('tela').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-a],[data-ir]'); if (!b) return;
+    guardar();
+    if (b.dataset.ir) est.passo = +b.dataset.ir;
+    if (b.dataset.a === 'dados') est.passo = 2;
+    if (b.dataset.a === 'entrega') { est.entrega = (document.querySelector('input[name=entrega]:checked') || {}).value || 'motoboy'; est.passo = 3; }
+    if (b.dataset.a === 'cupom') { const c = $('cupom').value.trim().toUpperCase(); if (c === 'FATTO10') { cupom = c; try { sessionStorage.setItem('fm-cupom', c); } catch (er) { /* sem armazenamento */ } location.reload(); return; } alert('Cupom não encontrado.'); }
+    if (b.dataset.a === 'finalizar') { confirmado(); scrollTo(0, 0); return; }
+    desenhar();
+    if (b.dataset.a) scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  $('tela').addEventListener('change', (e) => {
+    if (e.target.name === 'pag') { guardar(); est.pag = e.target.value; desenhar(); }
+    if (e.target.name === 'entrega') { est.entrega = e.target.value; guardar(); const p = est.passo; desenhar(); est.passo = p; }
+  });
+  // para as fotos de conferencia: ?passo=3 abre direto no pagamento com dados de exemplo
+  const pp = +new URLSearchParams(location.search).get('passo');
+  if (pp) { est.passo = pp; est.entrega = 'motoboy'; Object.assign(est.dados, { email: 'cliente@email.com', nome: 'Rafael Souza', tel: '(11) 91234-5678', cep: '02340-000', rua: 'Av. Exemplo', num: '100' }); }
+  if (new URLSearchParams(location.search).get('fim')) { est.dados.nome = 'Rafael Souza'; confirmado(); } else desenhar();
+</script>
+</body>
+</html>

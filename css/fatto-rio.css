@@ -8,15 +8,16 @@
   Os seletores sao os nomes que o proprio tema Rio usa (lidos da loja em 23/12/2026).
   O !important existe porque o tema aplica as cores dele com prioridade alta.
 */
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap');
 
 :root{
   --fm-papel:#F2ECE2; --fm-marfim:#FAF7F1; --fm-tinta:#1E1915; --fm-tinta-2:#5A5048;
   --fm-cafe:#8F5F35; --fm-cafe-esc:#2E2119; --fm-ouro:#B08D5B; --fm-linha:rgba(30,25,21,.14);
-  --fm-serif:'Bodoni Moda',Georgia,serif; --fm-texto:'EB Garamond',Georgia,serif; --fm-sans:'Poppins',Arial,sans-serif;
+  --fm-serif:'EB Garamond',Georgia,serif; --fm-texto:'EB Garamond',Georgia,serif; --fm-sans:'Poppins',Arial,sans-serif;
 }
 
 /* ---------- base ---------- */
+/* titulos, nomes e precos: EB Garamond 500 (escolha dela em 23/12/2026, no lugar da Bodoni) */
 body{background:var(--fm-marfim) !important;color:var(--fm-tinta) !important;font-family:var(--fm-sans) !important;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
 
 /* ---------- barra de anuncio ---------- */
@@ -52,7 +53,7 @@ body{background:var(--fm-marfim) !important;color:var(--fm-tinta) !important;fon
 .informative-item small{font-size:12px;color:var(--fm-tinta-2)}
 
 /* ---------- titulos das vitrines ---------- */
-.section-title,.js-products-featured-title,.js-products-new-title{font-family:var(--fm-serif) !important;font-weight:400 !important;font-size:54px !important;line-height:1.04 !important;letter-spacing:-.01em;color:var(--fm-tinta) !important;text-transform:none !important;margin-bottom:46px !important}
+.section-title,.js-products-featured-title,.js-products-new-title{font-family:var(--fm-serif) !important;font-weight:500 !important;font-size:54px !important;line-height:1.04 !important;letter-spacing:-.01em;color:var(--fm-tinta) !important;text-transform:none !important;margin-bottom:46px !important}
 .section-title::before{display:block;font-family:var(--fm-sans);font-size:11px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--fm-cafe);margin-bottom:16px}
 .js-products-featured-title::before{content:'Os essenciais'}
 .js-products-new-title::before{content:'Acabou de chegar'}
@@ -77,7 +78,7 @@ body{background:var(--fm-marfim) !important;color:var(--fm-tinta) !important;fon
 
 /* ---------- newsletter ---------- */
 .section-newsletter-home{background:var(--fm-papel) !important;color:var(--fm-tinta) !important}
-.section-newsletter-home .h4,.section-newsletter-home h2,.js-home-newsletter-title{font-family:var(--fm-serif) !important;font-weight:400 !important;font-size:46px !important;line-height:1.05 !important;text-transform:none !important;color:var(--fm-tinta) !important}
+.section-newsletter-home .h4,.section-newsletter-home h2,.js-home-newsletter-title{font-family:var(--fm-serif) !important;font-weight:500 !important;font-size:46px !important;line-height:1.05 !important;text-transform:none !important;color:var(--fm-tinta) !important}
 .js-home-newsletter-text,.section-newsletter-home p{font-family:var(--fm-texto);font-size:19px;color:var(--fm-tinta-2) !important}
 .newsletter-form{border-bottom:1px solid var(--fm-tinta)}
 .newsletter-form input,.section-newsletter-home .form-control{background:transparent !important;border:0 !important;border-radius:0 !important;color:var(--fm-tinta) !important}
@@ -100,8 +101,8 @@ body{background:var(--fm-marfim) !important;color:var(--fm-tinta) !important;fon
 .breadcrumbs,.breadcrumbs a{color:var(--fm-tinta-2) !important;letter-spacing:.06em}
 .breadcrumbs .active,.breadcrumbs b{color:var(--fm-tinta) !important;font-weight:500}
 .product-slider-image,.product-thumb{background:#F1EEE9}
-.js-product-name{font-family:var(--fm-serif) !important;font-weight:400 !important;font-size:44px !important;line-height:1.06 !important;text-transform:none !important;color:var(--fm-tinta) !important}
-#price_display,.product-price.js-price-display,.product-info .js-price-display{font-family:var(--fm-serif) !important;font-weight:400 !important;font-size:34px !important;color:var(--fm-tinta) !important}
+.js-product-name{font-family:var(--fm-serif) !important;font-weight:500 !important;font-size:44px !important;line-height:1.06 !important;text-transform:none !important;color:var(--fm-tinta) !important}
+#price_display,.product-price.js-price-display,.product-info .js-price-display{font-family:var(--fm-serif) !important;font-weight:500 !important;font-size:34px !important;color:var(--fm-tinta) !important}
 .product-installments,.product-installments *{color:var(--fm-tinta-2) !important;font-size:13px}
 .form-label{font-size:11.5px !important;font-weight:500 !important;letter-spacing:.16em !important;text-transform:uppercase;color:var(--fm-tinta) !important}
 .form-select,.form-control{border:1px solid var(--fm-linha) !important;border-radius:0 !important;background-color:var(--fm-marfim) !important}
@@ -120,7 +121,7 @@ body{background:var(--fm-marfim) !important;color:var(--fm-tinta) !important;fon
 .cupom-produto span{font-weight:600;letter-spacing:.16em;border:1px dashed var(--fm-cafe);color:var(--fm-cafe);padding:3px 8px;font-size:11.5px}
 .rotulo-fm{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--fm-cafe)}
 .product-medidas{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:center;background:var(--fm-papel);padding:70px 80px;margin-top:110px}
-.product-medidas h2{font-family:var(--fm-serif);font-weight:400;font-size:46px;line-height:1.05;margin-top:16px}
+.product-medidas h2{font-family:var(--fm-serif);font-weight:500;font-size:46px;line-height:1.05;margin-top:16px}
 .product-medidas h2 em{font-style:italic;color:var(--fm-cafe)}
 .product-medidas p{font-family:var(--fm-texto);font-size:19px;color:var(--fm-tinta-2);margin-top:18px}
 .tabela-medidas table,.user-content table{width:100%;border-collapse:collapse;font-family:var(--fm-sans);font-size:13px;background:var(--fm-marfim)}

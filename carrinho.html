@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sacola | Fatto a Mano</title>
+<link rel="stylesheet" href="css/rio-base.css">
+<link rel="stylesheet" href="css/fatto-rio.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+<!-- Sacola (carrinho). Na Nuvemshop: pagina /comprar/ do tema Rio, com o visual do css/fatto-rio.css -->
+<main class="container">
+  <div class="pg-topo"><span class="rotulo-fm">Sua sacola</span><h1>Quase <em>pronto.</em></h1><p id="contagem"></p></div>
+  <div id="conteudo"></div>
+</main>
+
+<script src="js/loja.js"></script>
+<script>
+  const CUPONS = { FATTO10: 0.10 };
+  let cupom = null, frete = null;
+  try { cupom = sessionStorage.getItem('fm-cupom'); } catch (e) { /* sem armazenamento */ }
+
+  function desenhar() {
+    const itens = SACOLA.itens();
+    const n = itens.reduce((s, x) => s + x.qtd, 0);
+    document.getElementById('contagem').textContent = n ? `${n} ${n > 1 ? 'peças' : 'peça'} na sacola` : '';
+    if (!itens.length) {
+      document.getElementById('conteudo').innerHTML = `<div class="vazia"><h2 class="section-title" style="margin-bottom:0 !important">Sua sacola está vazia</h2>
+        <p>Comece pelos essenciais: polos, camisas e calças com caimento slim.</p><a class="btn btn-primary" href="index.html">Ver a coleção</a></div>`;
+      return;
+    }
+    const sub = itens.reduce((s, x) => s + x.qtd * x.p.preco, 0);
+    const desc = cupom && CUPONS[cupom] ? sub * CUPONS[cupom] : 0;
+    const total = sub - desc + (frete ? frete.v : 0);
+    document.getElementById('conteudo').innerHTML = `<div class="duas">
+      <div>${itens.map((x, i) => {
+        const ic = x.p.cores.findIndex((c) => c[0] === x.cor);
+        const f = fotoCor(x.p, ic) || fotoCor(x.p, 0);
+        return `<div class="item-sacola">
+          <a class="ft" href="produto.html?p=${x.p.id}&cor=${encodeURIComponent(x.cor)}"><img src="${f}" alt="${x.p.nome}"></a>
+          <div><h3>${x.p.nome}</h3><div class="var">Cor: ${x.cor} · Tamanho: ${x.tam}</div>
+            <div class="acoes"><div class="qtd"><button data-a="menos" data-i="${i}" aria-label="Menos">−</button><span>${x.qtd}</span><button data-a="mais" data-i="${i}" aria-label="Mais">+</button></div>
+            <button class="remover" data-a="tirar" data-i="${i}">Remover</button></div></div>
+          <div class="pr">${brl(x.qtd * x.p.preco)}${x.qtd > 1 ? `<small>${brl(x.p.preco)} cada</small>` : ''}</div></div>`;
+      }).join('')}
+        <a href="index.html" class="link-sutil" style="display:inline-block;margin-top:24px">Continuar comprando</a>
+      </div>
+      <aside class="resumo">
+        <h2>Resumo</h2>
+        <div class="linha-total"><span>Subtotal</span><span>${brl(sub)}</span></div>
+        ${desc ? `<div class="linha-total desc"><span>Cupom ${cupom}</span><span>− ${brl(desc)}</span></div>` : ''}
+        <div class="linha-total"><span>Entrega</span><span>${frete ? (frete.v ? brl(frete.v) : 'Grátis') : 'calcule abaixo'}</span></div>
+        <div class="linha-total grande"><span>Total</span><b>${brl(total)}</b></div>
+        <div class="parc">em até 18x no cartão</div>
+        <div class="campo-linha"><input class="form-control" id="cupom" placeholder="Cupom de desconto" value="${cupom || ''}"><button class="btn btn-secondary" data-a="cupom">Aplicar</button></div>
+        <div class="campo-linha"><input class="form-control" id="cep" placeholder="CEP para entrega" inputmode="numeric" maxlength="9"><button class="btn btn-secondary" data-a="frete">Calcular</button></div>
+        ${frete ? `<div class="demo">${frete.t}</div>` : ''}
+        <a class="btn btn-primary btn-block" href="checkout.html" style="margin-top:22px">Finalizar compra</a>
+        <div class="seguro"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Compra segura · pagamento pelo Mercado Pago</div>
+        <div class="selos"><span>PIX</span><span>VISA</span><span>MASTER</span><span>ELO</span><span>AMEX</span><span>BOLETO</span></div>
+      </aside></div>`;
+  }
+
+  document.getElementById('conteudo').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const it = SACOLA.ler(), i = +b.dataset.i;
+    if (b.dataset.a === 'mais') it[i].qtd++;
+    if (b.dataset.a === 'menos') it[i].qtd = Math.max(1, it[i].qtd - 1);
+    if (b.dataset.a === 'tirar') it.splice(i, 1);
+    if (b.dataset.a === 'cupom') {
+      const c = document.getElementById('cupom').value.trim().toUpperCase();
+      cupom = CUPONS[c] ? c : null;
+      try { if (cupom) sessionStorage.setItem('fm-cupom', cupom); else sessionStorage.removeItem('fm-cupom'); } catch (er) { /* sem armazenamento */ }
+      if (!cupom && c) alert('Cupom não encontrado.');
+    }
+    if (b.dataset.a === 'frete') {
+      const cep = document.getElementById('cep').value.replace(/\D/g, '');
+      // demonstracao: CEP da capital de SP (01000-000 a 05999-999 e 08000-000 a 08499-999) recebe entrega rapida
+      const sp = (+cep >= 1000000 && +cep <= 5999999) || (+cep >= 8000000 && +cep <= 8499999);
+      frete = cep.length === 8 ? (sp ? { v: 19.9, t: 'Valor de exemplo · São Paulo Capital, em até 2 dias úteis. Os valores reais vêm da Nuvemshop.' } : { v: 29.9, t: 'Valor de exemplo · os valores e prazos reais vêm da Nuvemshop.' }) : null;
+      try { if (frete) sessionStorage.setItem('fm-frete', JSON.stringify(frete)); } catch (er) { /* sem armazenamento */ }
+    }
+    SACOLA.gravar(it);
+    desenhar();
+  });
+  desenhar();
+</script>
+</body>
+</html>

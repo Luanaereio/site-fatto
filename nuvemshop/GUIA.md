@@ -29,10 +29,10 @@ Em **Editar layout > Cores**. Os nomes dos campos podem variar um pouco. Use a c
 
 Em **Editar layout > Tipografia**:
 
-- **Títulos:** a fonte mais parecida com Bodoni da lista, de preferência **Playfair Display**.
+- **Títulos:** **EB Garamond**. Se não estiver na lista, use a serifada clássica mais parecida, como Lora ou Cormorant.
 - **Textos:** **Poppins**. Se não estiver na lista, use **Montserrat**.
 
-Se o passo 7 (CSS) funcionar, as fontes do catálogo (Bodoni Moda, EB Garamond e Poppins) entram automaticamente, e esta escolha vira só a reserva.
+Se o passo 7 (CSS) funcionar, a EB Garamond e a Poppins entram automaticamente, e esta escolha vira só a reserva.
 
 ## 3. Cabeçalho
 
@@ -81,6 +81,20 @@ Em **Editar layout > Listado de produtos** e **Detalhe do produto**, ligue estas
 - mostrar as **variações como botões**, e não como lista suspensa;
 - mostrar a **calculadora de frete** na página do produto;
 - botão do **WhatsApp** com o número `5511920526328`.
+
+**Foto que troca com a cor:** isso é nativo da Nuvemshop. Funciona quando cada foto está ligada à sua cor no cadastro:
+1. Em **Produtos**, abra a peça e vá em **Variações**.
+2. Em cada cor, escolha a foto daquela cor.
+
+Em 23/12/2026, a **Camisa 100% Algodão** estava com a cor **Azul Escuro** ligada à mesma foto da **Vinho**. É preciso subir a foto certa da Azul Escuro e ligá-la.
+
+## 5b. Sacola, checkout e conta
+
+As telas `carrinho.html`, `checkout.html` e `conta.html` mostram **como devem ficar** a sacola, a finalização da compra e o entrar/criar conta. Elas não cobram e não criam pedido.
+
+Na Nuvemshop:
+- a **sacola** e a **conta** seguem o tema Rio, com o CSS do passo 7;
+- o **checkout** é o da própria plataforma e aceita basicamente a **logo** e as **cores**, nas opções de checkout do painel. As telas servem de referência para esses ajustes e para quem for desenvolver.
 
 ## 6. Rodapé
 

@@ -1,0 +1,139 @@
+/*
+  paginas.css - sacola, checkout e conta (so o visual, sem cobranca de verdade).
+  Referencia de front para quem for implementar. Na Nuvemshop, o checkout aceita
+  apenas logo e cores; a sacola e a conta seguem o tema Rio + css/fatto-rio.css.
+*/
+.btn{cursor:pointer}
+.btn-block{width:100%;display:flex;align-items:center;justify-content:center}
+.aviso-sacola{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:14px 16px;background:var(--fm-papel);font-size:13px;border-left:2px solid var(--fm-cafe)}
+.aviso-sacola[hidden]{display:none}
+.aviso-sacola a{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:11px;border-bottom:1px solid var(--fm-tinta);white-space:nowrap}
+
+/* titulo de pagina */
+.pg-topo{padding:56px 0 34px;border-bottom:1px solid var(--fm-linha);margin-bottom:40px}
+.pg-topo .rotulo-fm{display:block;margin-bottom:12px}
+.pg-topo h1{font-family:var(--fm-serif);font-weight:500;font-size:52px;line-height:1.04}
+.pg-topo h1 em{font-style:italic;color:var(--fm-cafe)}
+.pg-topo p{font-family:var(--fm-texto);font-size:19px;color:var(--fm-tinta-2);margin-top:10px}
+
+/* grade com resumo lateral (sacola e checkout) */
+.duas{display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:start;padding-bottom:110px}
+.resumo{background:var(--fm-papel);padding:32px;position:sticky;top:150px}
+.resumo h2{font-family:var(--fm-serif);font-weight:500;font-size:28px;margin-bottom:20px}
+.linha-total{display:flex;justify-content:space-between;padding:9px 0;font-size:14px}
+.linha-total.desc{color:var(--fm-cafe)}
+.linha-total.grande{border-top:1px solid var(--fm-linha);margin-top:10px;padding-top:18px;font-size:15px;font-weight:500}
+.linha-total.grande b{font-family:var(--fm-serif);font-weight:500;font-size:30px}
+.resumo .parc{font-size:12px;color:var(--fm-tinta-2);text-align:right;margin-top:-4px}
+.campo-linha{display:flex;gap:8px;margin-top:16px}
+.campo-linha .form-control{height:48px}
+.campo-linha .btn{padding:0 18px;height:48px;white-space:nowrap}
+.selos{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.selos span{border:1px solid var(--fm-linha);padding:5px 8px;font-size:10px;letter-spacing:.12em;color:var(--fm-tinta-2)}
+.seguro{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:12px;color:var(--fm-tinta-2)}
+.seguro svg{width:18px;height:18px;stroke:var(--fm-cafe);fill:none;stroke-width:1.4;flex:none}
+
+/* itens da sacola */
+.item-sacola{display:grid;grid-template-columns:120px 1fr auto;gap:24px;padding:24px 0;border-bottom:1px solid var(--fm-linha);align-items:start}
+.item-sacola:first-child{padding-top:0}
+.item-sacola .ft{aspect-ratio:2/3;background:#F1EEE9;overflow:hidden}
+.item-sacola .ft img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.item-sacola h3{font-family:var(--fm-serif);font-weight:500;font-size:22px;line-height:1.2}
+.item-sacola .var{font-size:13px;color:var(--fm-tinta-2);margin-top:6px}
+.item-sacola .acoes{display:flex;gap:18px;align-items:center;margin-top:18px}
+.qtd{display:inline-flex;border:1px solid var(--fm-linha);height:40px;align-items:center}
+.qtd button{width:38px;height:100%;background:none;border:0;cursor:pointer;font-size:16px}
+.qtd span{min-width:30px;text-align:center;font-size:14px}
+.remover{background:none;border:0;font-size:12px;color:var(--fm-tinta-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.item-sacola .pr{font-family:var(--fm-serif);font-weight:500;font-size:22px;text-align:right}
+.item-sacola .pr small{display:block;font-family:var(--fm-sans);font-size:12px;color:var(--fm-tinta-2);font-weight:400}
+.vazia{text-align:center;padding:60px 0 120px}
+.vazia p{font-family:var(--fm-texto);font-size:20px;color:var(--fm-tinta-2);margin:14px 0 30px}
+.vazia .btn{display:inline-flex;width:auto;padding:0 34px}
+
+/* checkout */
+.chk-topo{background:var(--fm-marfim);border-bottom:1px solid var(--fm-linha)}
+.chk-topo .container{display:flex;justify-content:space-between;align-items:center;height:84px}
+.chk-topo img{height:50px}
+.chk-topo .seguro{margin:0}
+.passos{display:flex;gap:10px;align-items:center;margin:34px 0 30px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fm-tinta-2)}
+.passos b{color:var(--fm-tinta);font-weight:500}
+.passos i{width:28px;height:1px;background:var(--fm-linha)}
+.bloco{border:1px solid var(--fm-linha);background:#fff;padding:30px 32px;margin-bottom:16px}
+.bloco.fechado{background:var(--fm-marfim)}
+.bloco .cab-bloco{display:flex;justify-content:space-between;align-items:baseline}
+.bloco h2{font-family:var(--fm-serif);font-weight:500;font-size:26px;display:flex;gap:14px;align-items:baseline}
+.bloco h2 span{font-family:var(--fm-sans);font-size:12px;letter-spacing:.2em;color:var(--fm-cafe)}
+.bloco .editar{font-size:12px;text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer}
+.bloco .feito{font-size:14px;color:var(--fm-tinta-2);margin-top:10px;line-height:1.6}
+.grade-campos{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:22px}
+.grade-campos .inteiro{grid-column:1/-1}
+.campo label{display:block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+.campo .form-control{height:50px;font-size:14px}
+.opcoes{display:grid;gap:10px;margin-top:22px}
+.opcao-radio{display:flex;align-items:center;gap:16px;border:1px solid var(--fm-linha);padding:16px 18px;cursor:pointer;background:var(--fm-marfim)}
+.opcao-radio input{accent-color:var(--fm-tinta);width:18px;height:18px}
+.opcao-radio div{flex:1}
+.opcao-radio b{display:block;font-weight:500;font-size:14px}
+.opcao-radio small{font-size:12.5px;color:var(--fm-tinta-2)}
+.opcao-radio .val{font-weight:500;font-size:14px}
+.opcao-radio:has(input:checked){border-color:var(--fm-tinta);background:#fff}
+.mini-itens{display:grid;gap:14px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--fm-linha)}
+.mini-item{display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;font-size:13px}
+.mini-item .ft{aspect-ratio:2/3;background:#F1EEE9;overflow:hidden;position:relative}
+.mini-item .ft img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.mini-item .ft em{position:absolute;top:3px;right:3px;background:var(--fm-tinta);color:#fff;font-style:normal;font-size:10px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.mini-item b{font-weight:500;display:block}
+.mini-item small{color:var(--fm-tinta-2)}
+.pix-box{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:center;margin-top:24px}
+.pix-qr{aspect-ratio:1;background:repeating-conic-gradient(var(--fm-tinta) 0 25%,#fff 0 50%) 0 0/22px 22px;border:10px solid #fff;outline:1px solid var(--fm-linha)}
+.copia{display:flex;margin-top:14px}
+.copia code{flex:1;min-width:0;background:var(--fm-papel);padding:12px;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pix-box > div{min-width:0}
+.confirmado .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px}
+.confirmado{text-align:center;max-width:640px;margin:0 auto;padding:30px 0 120px}
+.confirmado .ok{width:64px;height:64px;border-radius:50%;border:1px solid var(--fm-cafe);display:grid;place-items:center;margin:0 auto 22px}
+.confirmado .ok svg{width:28px;height:28px;stroke:var(--fm-cafe);fill:none;stroke-width:1.5}
+.confirmado h1{font-family:var(--fm-serif);font-weight:500;font-size:48px;line-height:1.05}
+.confirmado p{font-family:var(--fm-texto);font-size:20px;color:var(--fm-tinta-2);margin-top:14px}
+.demo{font-size:11.5px;color:var(--fm-cafe);margin-top:10px}
+
+/* conta */
+.conta-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:640px;margin-bottom:0}
+.conta-foto{position:relative;overflow:hidden;background:#E9E2D6}
+.conta-foto img{position:absolute;left:0;top:-20px;width:145%;max-width:none}
+.conta-form{padding:64px 72px;display:flex;flex-direction:column;justify-content:center;max-width:620px}
+.abas-conta{display:flex;gap:34px;border-bottom:1px solid var(--fm-linha);margin:28px 0 8px}
+.abas-conta button{background:none;border:0;padding:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--fm-tinta-2);cursor:pointer;border-bottom:1px solid transparent;margin-bottom:-1px}
+.abas-conta button.on{color:var(--fm-tinta);border-bottom-color:var(--fm-tinta)}
+.checa{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--fm-tinta-2);margin-top:6px}
+.checa input{accent-color:var(--fm-tinta);margin-top:3px}
+.link-sutil{font-size:12.5px;text-decoration:underline;text-underline-offset:3px;color:var(--fm-tinta-2)}
+.vantagens{display:grid;gap:10px;margin-top:26px;font-size:13px}
+.vantagens div{display:flex;gap:12px;align-items:center}
+.vantagens div::before{content:'';width:18px;height:1px;background:var(--fm-cafe)}
+.painel-conta{display:grid;grid-template-columns:240px 1fr;gap:56px;padding-bottom:110px}
+.menu-conta a{display:block;padding:12px 0;border-bottom:1px solid var(--fm-linha);font-size:13px}
+.menu-conta a.on{font-weight:500}
+.cartao-pedido{border:1px solid var(--fm-linha);padding:22px 24px;display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+
+@media (max-width:767px){
+  .pg-topo{padding:34px 0 24px;margin-bottom:24px}
+  .pg-topo h1{font-size:36px}
+  .duas{grid-template-columns:1fr;gap:28px;padding-bottom:70px}
+  .resumo{position:static;padding:24px 18px;margin:0 -16px}
+  .item-sacola{grid-template-columns:90px 1fr;gap:16px}
+  .item-sacola .pr{grid-column:2;text-align:left;font-size:19px;margin-top:-6px}
+  .item-sacola h3{font-size:18px}
+  .chk-topo .container{height:66px}.chk-topo img{height:38px}
+  .chk-topo .seguro span{display:none}
+  .passos{margin:22px 0 18px;font-size:9.5px;letter-spacing:.14em;gap:6px}.passos i{width:12px}
+  .bloco{padding:22px 18px}
+  .grade-campos{grid-template-columns:1fr}
+  .pix-box{grid-template-columns:1fr}.pix-qr{max-width:200px}
+  .conta-wrap{grid-template-columns:1fr}
+  .conta-foto{height:260px}
+  .conta-form{padding:36px 0 70px}
+  .painel-conta{grid-template-columns:1fr;gap:24px}
+  .confirmado h1{font-size:36px}
+}

@@ -1,4 +1,4 @@
-// Gera os banners da loja (JPG) a partir de HTML, com as fontes do catalogo.
+// Gera os banners da loja (JPG) a partir de HTML. Titulos em EB Garamond 500 (escolha de 23/12/2026).
 // Os mesmos arquivos servem para o site em codigo e para subir no painel da Nuvemshop (tema Rio).
 // Uso (Windows): node ferramentas/banners.cjs [nome1,nome2]
 // Precisa do puppeteer-core: defina PUPPETEER_CORE com o caminho da pasta, ou instale no projeto.
@@ -10,14 +10,14 @@ const RAIZ = path.join(__dirname, '..');
 const SAIDA = path.join(RAIZ, 'nuvemshop', 'banners');
 fs.mkdirSync(SAIDA, { recursive: true });
 
-const FONTES = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600&display=swap';
+const FONTES = 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@400;500;600&display=swap';
 const BASE = `
 :root{--papel:#F2ECE2;--marfim:#FAF7F1;--tinta:#1E1915;--tinta-2:#5A5048;--cafe:#8F5F35;--cafe-esc:#2E2119;--ouro:#B08D5B}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Poppins,Arial,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
 .b{position:relative;overflow:hidden}
 .rot{font-size:15px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--cafe)}
-.serif{font-family:'Bodoni Moda',Georgia,serif;font-weight:400}
+.serif{font-family:'EB Garamond',Georgia,serif;font-weight:500}
 em{font-style:italic;color:var(--cafe)}
 .lead{font-family:'EB Garamond',Georgia,serif;color:var(--tinta-2)}
 .bt{display:inline-flex;align-items:center;gap:18px;height:72px;padding:0 44px;font-size:16px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;background:var(--tinta);color:var(--marfim)}

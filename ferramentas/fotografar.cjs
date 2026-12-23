@@ -27,8 +27,8 @@ const PAGINAS = (process.argv[2] || 'index,produto').split(',');
       await p.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; })))));
       const med = await p.evaluate(() => ({ janela: innerWidth, rolagem: document.documentElement.scrollWidth, quebradas: [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src.split('/').pop()) }));
       // na foto de pagina inteira, o que e fixo na tela sairia no meio: solta o cabecalho e esconde barras fixas
-      await p.evaluate(() => { document.querySelector('.head-main').style.position = 'relative'; document.querySelectorAll('.btn-whatsapp,.product-mobile-bar').forEach((e) => { e.style.display = 'none'; }); });
-      const nome = `${arq}${qs ? '-' + qs.split('=')[1] : ''}-${disp}`;
+      await p.evaluate(() => { const h = document.querySelector('.head-main'); if (h) h.style.position = 'relative'; document.querySelectorAll('.btn-whatsapp,.product-mobile-bar').forEach((e) => { e.style.display = 'none'; }); });
+      const nome = `${arq}${qs ? '-' + qs.replace(/[^a-z0-9]+/gi, '-') : ''}-${disp}`;
       await p.screenshot({ path: path.join(SAIDA, nome + '.png'), fullPage: true });
       const ok = med.rolagem <= med.janela && !med.quebradas.length && !falhas.length;
       if (!ok) erros++;

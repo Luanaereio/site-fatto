@@ -6,6 +6,7 @@
 <title>Produto | Fatto a Mano</title>
 <link rel="stylesheet" href="css/rio-base.css">
 <link rel="stylesheet" href="css/fatto-rio.css">
+<link rel="stylesheet" href="css/paginas.css">
 </head>
 <body class="product-page">
 <!--
@@ -29,9 +30,11 @@
       <div class="form-group"><div class="form-label" style="display:flex;justify-content:space-between">Tamanho <a href="#medidas" style="text-transform:none;letter-spacing:0;font-weight:400;text-decoration:underline">Guia de medidas</a></div><div class="btn-variants" id="tamanhos"></div></div>
 
       <div class="product-buy">
-        <input class="form-control" type="number" value="1" min="1" aria-label="Quantidade">
-        <a class="btn btn-primary btn-block" id="comprar" style="display:flex;align-items:center;justify-content:center">Comprar</a>
+        <input class="form-control" id="qtd" type="number" value="1" min="1" aria-label="Quantidade">
+        <button class="btn btn-primary btn-block" id="comprar" type="button">Comprar</button>
       </div>
+      <!-- aviso igual ao do tema Rio depois de por na sacola -->
+      <div class="aviso-sacola" id="aviso" hidden><span id="aviso-txt"></span><a href="carrinho.html">Ver sacola</a></div>
       <a class="btn btn-secondary btn-block" href="https://wa.me/5511920526328" style="display:flex;align-items:center;justify-content:center;height:50px;margin-top:10px">Dúvida no tamanho? Chame no WhatsApp</a>
 
       <div class="form-group">
@@ -55,7 +58,7 @@
   </section>
 </main>
 
-<div class="product-mobile-bar"><div style="flex:1"><b id="barra-preco" style="font-family:var(--fm-serif);font-weight:400;font-size:22px;display:block"></b><small id="barra-var" style="color:var(--fm-tinta-2)"></small></div><a class="btn btn-primary" href="#comprar" style="display:flex;align-items:center;padding:0 22px;min-height:50px">Comprar</a></div>
+<div class="product-mobile-bar"><div style="flex:1"><b id="barra-preco" style="font-family:var(--fm-serif);font-weight:500;font-size:22px;display:block"></b><small id="barra-var" style="color:var(--fm-tinta-2)"></small></div><button class="btn btn-primary" id="comprar-cel" type="button" style="padding:0 22px;min-height:50px">Comprar</button></div>
 
 <script src="js/loja.js"></script>
 <script>
@@ -64,31 +67,51 @@
   document.title = P.nome + ' | Fatto a Mano';
   const $ = (s) => document.getElementById(s);
   $('trilha').innerHTML = `<a href="index.html">Início</a> &nbsp;/&nbsp; <a href="#">${P.cat}</a> &nbsp;/&nbsp; <b>${P.nome}</b>`;
-  // fotos de estudio (sem repetir arquivo igual) + foto de campanha, quando o codigo da peca e conhecido
-  const fotos = [`img/produtos/${P.img}-1.webp`];
-  if (P.img === 'polo95') fotos.push(`img/produtos/${P.img}-2.webp`);
-  if (P.cod) fotos.push(`img/fotos/${P.cod}-modelo.webp`);
-  const campanha = (f) => f.includes('-modelo');
-  $('fotos').innerHTML = fotos.map((f, i) => `<div class="product-slider-image ${i === 0 && fotos.length > 2 ? 'destaque' : ''} ${campanha(f) ? 'sem-logo' : ''}"><img src="${f}" alt="${P.nome}"></div>`).join('');
-  $('miniaturas').innerHTML = fotos.map((f) => `<button class="product-thumb ${campanha(f) ? 'sem-logo' : ''}"><img src="${f}" alt=""></button>`).join('');
   $('nome').textContent = P.nome;
   $('price_display').textContent = brl(P.preco);
   $('desc').textContent = P.desc;
-  $('comprar').href = 'https://fattoamano.com.br' + P.url;
 
-  let cor = P.cores[0][0], tam = P.tams.split(' ')[1];
+  // Galeria: a 1a foto e a da COR escolhida (troca ao clicar na cor); depois a foto de campanha, se houver.
+  // Na Nuvemshop isso e nativo: basta ligar cada foto a sua cor no cadastro do produto.
+  const pedida = new URLSearchParams(location.search).get('cor');
+  let iCor = Math.max(0, P.cores.findIndex((c) => c[0] === pedida));
+  let fotoAtual = fotoCor(P, iCor) || fotoCor(P, 0);
+  const montarGaleria = () => {
+    const fotos = [fotoAtual];
+    if (P.cod) fotos.push(`img/fotos/${P.cod}-modelo.webp`);
+    const campanha = (f) => f.includes('-modelo');
+    $('fotos').innerHTML = fotos.map((f) => `<div class="product-slider-image ${campanha(f) ? 'sem-logo' : ''}"><img src="${f}" alt="${P.nome} ${campanha(f) ? '' : P.cores[iCor][0]}"></div>`).join('');
+    $('miniaturas').innerHTML = fotos.map((f) => `<button class="product-thumb ${campanha(f) ? 'sem-logo' : ''}"><img src="${f}" alt=""></button>`).join('');
+  };
+
+  let cor = P.cores[iCor][0], tam = P.tams.split(' ')[1];
   const barra = () => { $('barra-preco').textContent = brl(P.preco); $('barra-var').textContent = cor + ' · ' + tam; $('cor-nome').textContent = cor; };
-  $('cores').innerHTML = P.cores.map(([n, c], i) => `<button class="btn-variant btn-variant-color ${i === 0 ? 'selected' : ''}" title="${n}" style="background:${c}" data-v="${n}"></button>`).join('');
+  $('cores').innerHTML = P.cores.map(([n, c], i) => `<button class="btn-variant btn-variant-color ${i === iCor ? 'selected' : ''}" title="${n}" aria-label="${n}" style="background:${c}" data-i="${i}" data-v="${n}"></button>`).join('');
   $('tamanhos').innerHTML = P.tams.split(' ').map((t) => `<button class="btn-variant ${t === tam ? 'selected' : ''}" data-v="${t}">${t}</button>`).join('');
   for (const grupo of ['cores', 'tamanhos']) {
     $(grupo).addEventListener('click', (e) => {
       const b = e.target.closest('.btn-variant'); if (!b) return;
       $(grupo).querySelectorAll('.btn-variant').forEach((x) => x.classList.toggle('selected', x === b));
-      if (grupo === 'cores') cor = b.dataset.v; else tam = b.dataset.v;
+      if (grupo === 'cores') {
+        cor = b.dataset.v; iCor = +b.dataset.i;
+        // cor sem foto certa na loja: mantem a foto que ja esta na tela
+        if (fotoCor(P, iCor)) { fotoAtual = fotoCor(P, iCor); montarGaleria(); }
+        history.replaceState(null, '', `?p=${P.id}&cor=${encodeURIComponent(cor)}`);
+      } else tam = b.dataset.v;
       barra();
     });
   }
+  montarGaleria();
   barra();
+
+  const comprar = () => {
+    const q = Math.max(1, parseInt($('qtd').value, 10) || 1);
+    SACOLA.por(P.id, cor, tam, q);
+    $('aviso-txt').textContent = `${q}x ${P.nome} · ${cor} · ${tam} na sacola`;
+    $('aviso').hidden = false;
+  };
+  $('comprar').addEventListener('click', comprar);
+  $('comprar-cel').addEventListener('click', () => { comprar(); location.href = 'carrinho.html'; });
 
   const linhas = P.cat === 'Calças' ? ['Cintura (cm)', 'Quadril (cm)', 'Comprimento (cm)'] : ['Tórax (cm)', 'Comprimento (cm)', 'Ombro (cm)'];
   $('tabela').innerHTML = `<tr><th></th>${P.tams.split(' ').map((t) => `<th>${t}</th>`).join('')}</tr>` +

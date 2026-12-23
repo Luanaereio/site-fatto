@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minha conta | Fatto a Mano</title>
+<link rel="stylesheet" href="css/rio-base.css">
+<link rel="stylesheet" href="css/fatto-rio.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+<!--
+  Entrar / Criar conta / Minha conta. SO O VISUAL: a "conta" fica guardada apenas neste navegador.
+  Na Nuvemshop: paginas /account/login/ e /account/register/ do tema Rio.
+-->
+<main id="tela"></main>
+
+<script src="js/loja.js"></script>
+<script>
+  const $ = (s) => document.getElementById(s);
+  const ler = () => { try { return JSON.parse(localStorage.getItem('fm-conta')); } catch (e) { return null; } };
+  const gravar = (c) => { try { if (c) localStorage.setItem('fm-conta', JSON.stringify(c)); else localStorage.removeItem('fm-conta'); } catch (e) { /* sem armazenamento */ } };
+  let aba = new URLSearchParams(location.search).get('aba') || 'entrar';
+  const campo = (id, rot, tipo = 'text', ph = '') => `<div class="campo"><label for="${id}">${rot}</label><input class="form-control" id="${id}" type="${tipo}" placeholder="${ph}"></div>`;
+
+  function acesso() {
+    const entrar = `<div class="grade-campos" style="grid-template-columns:1fr">${campo('email', 'E-mail', 'email', 'voce@email.com')}${campo('senha', 'Senha', 'password')}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><label class="checa" style="margin:0"><input type="checkbox" checked> Manter conectado</label><a class="link-sutil" href="#">Esqueci minha senha</a></div>
+      <button class="btn btn-primary btn-block" data-a="entrar" style="margin-top:24px">Entrar</button>
+      <p class="feito" style="margin-top:18px;font-size:13px;color:var(--fm-tinta-2)">Ainda não tem conta? <button class="link-sutil" data-aba="criar" style="background:none;border:0;cursor:pointer">Criar conta</button></p>`;
+    const criar = `<div class="grade-campos">${campo('nome', 'Nome completo')}${campo('tel', 'Celular com DDD', 'tel', '(11) 90000-0000')}
+      <div class="campo inteiro"><label for="email">E-mail</label><input class="form-control" id="email" type="email" placeholder="voce@email.com"></div>
+      ${campo('cpf', 'CPF', 'text', '000.000.000-00')}${campo('nasc', 'Nascimento', 'text', 'DD/MM/AAAA')}${campo('senha', 'Senha', 'password', 'mínimo 6 caracteres')}${campo('senha2', 'Repita a senha', 'password')}</div>
+      <label class="checa" style="margin-top:16px"><input type="checkbox" checked> Quero receber lançamentos e condições exclusivas</label>
+      <label class="checa"><input type="checkbox"> Li e aceito a política de privacidade</label>
+      <button class="btn btn-primary btn-block" data-a="criar" style="margin-top:22px">Criar minha conta</button>
+      <div class="vantagens"><div>Acompanhe seus pedidos em um só lugar</div><div>Compre mais rápido, com endereço salvo</div><div>Receba primeiro os lançamentos</div></div>`;
+    $('tela').innerHTML = `<section class="conta-wrap">
+      <div class="conta-foto"><img src="img/fotos/2601200-modelo.webp" alt=""></div>
+      <div class="conta-form" style="padding-left:max(24px,5vw)">
+        <span class="rotulo-fm">Minha conta</span>
+        <h1 style="font-family:var(--fm-serif);font-weight:500;font-size:48px;line-height:1.04;margin-top:12px">${aba === 'criar' ? 'Crie sua <em style="color:var(--fm-cafe)">conta</em>' : 'Bem-vindo <em style="color:var(--fm-cafe)">de volta</em>'}</h1>
+        <div class="abas-conta"><button data-aba="entrar" class="${aba === 'entrar' ? 'on' : ''}">Entrar</button><button data-aba="criar" class="${aba === 'criar' ? 'on' : ''}">Criar conta</button></div>
+        <div id="erro" class="demo" hidden></div>
+        ${aba === 'criar' ? criar : entrar}
+        <div class="demo" style="margin-top:18px">Tela de demonstração: os dados ficam só neste navegador.</div>
+      </div></section>`;
+  }
+
+  function painel(c) {
+    const nome = (c.nome || 'cliente').split(' ')[0];
+    $('tela').innerHTML = `<div class="container"><div class="pg-topo"><span class="rotulo-fm">Minha conta</span><h1>Olá, <em>${nome}.</em></h1><p>${c.email}</p></div>
+      <div class="painel-conta"><nav class="menu-conta"><a class="on" href="#">Meus pedidos</a><a href="#">Meus dados</a><a href="#">Endereços</a><a href="#">Trocas e devoluções</a><a href="#" id="sair">Sair</a></nav>
+      <div><h2 class="section-title" style="text-align:left;font-size:34px !important;margin-bottom:10px !important">Meus pedidos</h2>
+        <div class="cartao-pedido"><div><b style="font-weight:500">Pedido FM104233</b><div class="feito" style="margin:4px 0 0;font-size:13px">2 peças · ${brl(536)} · Pix</div></div><span class="rotulo-fm">A caminho</span></div>
+        <div class="cartao-pedido"><div><b style="font-weight:500">Pedido FM103871</b><div class="feito" style="margin:4px 0 0;font-size:13px">1 peça · ${brl(1120)} · Cartão 6x</div></div><span class="rotulo-fm" style="color:var(--fm-tinta-2)">Entregue</span></div>
+        <div class="demo">Pedidos de exemplo, só para mostrar o visual.</div>
+        <a class="btn btn-primary" href="index.html" style="display:inline-flex;margin-top:28px;padding:0 30px">Continuar comprando</a></div></div></div>`;
+    $('sair').addEventListener('click', (e) => { e.preventDefault(); gravar(null); aba = 'entrar'; acesso(); });
+  }
+
+  $('tela').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-aba],[data-a]'); if (!t) return;
+    if (t.dataset.aba) { aba = t.dataset.aba; acesso(); return; }
+    const v = (id) => ($(id) ? $(id).value.trim() : '');
+    const erro = (m) => { $('erro').textContent = m; $('erro').hidden = false; };
+    if (t.dataset.a === 'criar') {
+      if (!v('nome') || !/@/.test(v('email'))) return erro('Preencha nome e um e-mail válido.');
+      if (v('senha').length < 6 || v('senha') !== v('senha2')) return erro('A senha precisa ter 6 caracteres ou mais e ser igual nos dois campos.');
+      const c = { nome: v('nome'), email: v('email'), tel: v('tel') }; gravar(c); painel(c);
+    }
+    if (t.dataset.a === 'entrar') {
+      if (!/@/.test(v('email')) || !v('senha')) return erro('Informe e-mail e senha.');
+      const c = ler() || { nome: v('email').split('@')[0], email: v('email') }; gravar(c); painel(c);
+    }
+  });
+  const atual = ler();
+  if (atual && !new URLSearchParams(location.search).get('aba')) painel(atual); else acesso();
+</script>
+</body>
+</html>
